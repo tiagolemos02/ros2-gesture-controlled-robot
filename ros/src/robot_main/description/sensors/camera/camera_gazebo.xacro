@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!-- 
+        Este arquivo concentra as informações
+        da câmera relevantes para o simulador
+        Gazebo. O plugin libgazebo_ros_camera
+        emula uma câmera partindo do link
+        'camera'. Eu sei, muito criativo.
+    -->
+
+    <gazebo reference="camera">
+        <sensor name="camera_sensor" type="camera">
+            <pose> 0 0 0 0 0 0 </pose>
+            <visualize>true</visualize>
+            <update_rate>10</update_rate>
+            <camera>
+                <horizontal_fov>1.089</horizontal_fov>
+                <image>
+                    <format>R8G8B8</format>
+                    <width>480</width>
+                    <height>480</height>
+                </image>
+                <clip>
+                    <near>0.05</near>
+                    <far>8.0</far>
+                </clip>
+            </camera>
+            <plugin name="camera_controller" filename="libgazebo_ros_camera.so">
+                <frame_name>camera_link_optical</frame_name>
+            </plugin>
+        </sensor>
+        <material>Gazebo/Black</material>
+    </gazebo>
+</robot>

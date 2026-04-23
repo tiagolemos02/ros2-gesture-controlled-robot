@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <!--
+        Este arquivo basicamente especifica para
+        o gazebo os plugins a serem usados no
+        controle do robô.
+
+        Como já dito antes, O robô vai ser do
+        tipo tanque com duas rodas motrizes e uma
+        roda livre de apoio. Por isso o melhor
+        plugin de controle do mesmo é o diff_drive.
+
+        Dentro do plugin, nós vamos especificar
+        valores com base nas dimensões já definidas
+        para o robô no robot_core.xacro. Por exemplo,
+        cada roda foi especificada como estando a
+        0.14 de distância do centro do eixo. isto
+        significa que a distância entre elas é de
+        0.14 x 2 = 0.28.
+    -->
+
+    <gazebo>
+        <plugin name="diff_drive" filename="libgazebo_ros_diff_drive.so">            
+            <!-- elementos motrizes -->
+            <left_joint>left_wheel_joint</left_joint>
+            <right_joint>right_wheel_joint</right_joint>
+            <wheel_separation>0.28</wheel_separation>
+            <wheel_diameter>0.1</wheel_diameter>
+
+            <!-- valores máximos -->
+            <max_wheel_torque>200</max_wheel_torque>
+            <max_wheel_acceleration>10.0</max_wheel_acceleration>
+
+            <!-- payload das mensagens -->
+            <odometry_frame>odometry</odometry_frame>
+            <robot_base_frame>base_link</robot_base_frame>
+
+            <!-- tópicos das mensagens -->
+            <publish_odom>true</publish_odom>
+            <publish_odom_tf>true</publish_odom_tf>
+            <publish_wheel_tf>true</publish_wheel_tf>
+
+        </plugin>
+    </gazebo>
+
+</robot>

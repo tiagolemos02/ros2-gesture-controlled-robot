@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <xacro:include filename="camera_gazebo.xacro"/>
+
+    <!-- 
+        Este arquivo especifica o que
+        é a câmera. Neste arquivo
+        fazemos a declaração física do
+        sensor, e no lidar_gazebo faremos
+        a declaração dos atributos
+        específicos para o simulador    
+        
+        Para este item teremos dois joints
+        em vez de apenas um porque o sistema
+        de coordenadas comum das câmeras
+        é x para a direita e y para baixo.
+        Já no ROS o x é para frente e
+        o y para a esquerda. O segundo joint,
+        portanto, cuida de fazer a transformada
+        dos dois sistemas de coordenadas.
+
+        sistema original da câmera:     camera_optical_joint
+        sistema convertido para ROS:    camera_joint
+    -->
+
+    <joint name="camera_joint" type="fixed">
+        <parent link="chassis"/>
+        <child link="camera"/>
+        <origin xyz="0.455 0 0.08"/>
+    </joint>
+
+    <link name="camera">
+        <visual>
+            <geometry>
+                <box size="0.010 0.03 0.03"/>
+            </geometry>
+            <material name="black"/>
+        </visual>
+    </link>
+
+    
+    <joint name="camera_optical_joint" type="fixed">
+        <parent link="camera"/>
+        <child link="camera_optical"/>
+        <origin xyz="0 0 0" rpy="0 ${pi/2} ${pi/2}"/>
+    </joint>
+
+    <link name="camera_optical">
+    </link>
+
+</robot>
