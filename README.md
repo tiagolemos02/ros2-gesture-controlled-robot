@@ -203,3 +203,5 @@ Commands are published as `geometry_msgs/Twist` on the `/atc/orders` topic and r
 ## Acknowledgements
 
 MSc in Critical Computer Systems Engineering — Polytechnic of Porto, School of Engineering (ISEP), 2025.
+
+Developed in collaboration with Alexander and João Tiago.
